@@ -1,0 +1,141 @@
+Sistema de guarda fronteira
+------------------------------------
+*Autenticação e autorização*
+
+✅ Autenticação (Authentication)
+
+É o processo de verificar a identidade do usuário.
+Por exemplo: login com email e senha.
+
+Pergunta: “Quem é você?”
+
+✅ Autorização (Authorization)
+
+É o processo de verificar se o usuário autenticado tem permissão para fazer determinada ação.
+Por exemplo: só admins podem excluir usuários.
+
+Pergunta: “Você tem permissão para isso?”
+
+Laravel separa esses conceitos muito bem.
+Autenticação no Laravel
+Laravel tem um sistema embutido que facilita criar autenticação.
+
+📦 Usando Laravel Breeze, Jetstream ou Fortify
+
+ Autorização no Laravel
+Laravel tem dois recursos principais para autorização:
+
+✅ 1. Gates
+Para regras simples e pontuais.
+2. Policies
+Para regras mais organizadas, associadas a modelos.
+-----------------------------------------------------
+-------------------------------------
+*processo para instalar ' Jetstream(blade)'*
+composer require laravel/jetstream
+php artisan jetstream:install livewire
+npm install
+npm run dev
+php artisan migrate
+-----------------------------
+php artisan make:model NomeDoModelo -mcrfs
+--------------------------------
+
+php artisan make:model Pessoa -mcrfs
+php artisan make:model Veiculo -mcrfs
+php artisan make:model Carga -mcrfs
+php artisan make:model Posto -mcrfs
+php artisan make:model EntradaSaida -mcrfs
+php artisan make:model Emigrante -mcrfs
+php artisan make:model Parentesco -mcrfs
+php artisan make:model Alerta -mcrfs
+php artisan make:model Apreensao -mcrfs
+php artisan make:model MedidaTomadas -mcrfs
+php artisan make:model Equipamento -mcrfs
+--------------------------------------
+
+php artisan migrate:fresh --seed
+------------------------------------------------
+** Problemas de gravar pdf com imagem
+O erro aí não tem nada a ver com Laravel em si — o problema é que o **Dompdf** (usado pelo `barryvdh/laravel-dompdf`) precisa da **extensão PHP GD** instalada e ativa para lidar com imagens (PNG, JPEG, etc.) dentro dos PDFs.
+
+---
+
+## 🔍 Por que está acontecendo?
+
+O trecho crítico é este:
+
+```php
+if (!function_exists("imagecreatefrompng")) {
+    throw new \Exception("The PHP GD extension is required, but is not installed.");
+}
+```
+
+Ou seja, quando você tenta gerar o PDF, o Dompdf encontra uma imagem PNG e tenta usar `imagecreatefrompng()`, mas essa função não existe porque o **PHP GD** não está habilitado.
+
+---
+
+## 🛠 Como resolver no Windows (XAMPP/WAMP)
+
+1. **Abrir o `php.ini` correto**
+
+   * No XAMPP, vá em:
+     `C:\xampp\php\php.ini`
+   * Para confirmar se é o certo:
+
+     ```bash
+     php --ini
+     ```
+
+2. **Ativar a extensão GD**
+
+   * Procure por:
+
+     ```ini
+     ;extension=gd
+     ```
+   * Remova o ponto e vírgula:
+
+     ```ini
+     extension=gd
+     ```
+
+3. **Salvar o arquivo**.
+
+4. **Reiniciar o Apache** no XAMPP.
+
+5. **Confirmar que o GD está ativo**:
+
+   ```bash
+   php -m | findstr gd
+   ```
+
+   Ou crie um `phpinfo()` para verificar.
+
+---
+
+## 💡 Se estiver no Linux
+
+```bash
+sudo apt install php8.2-gd
+sudo systemctl restart apache2
+```
+
+ou se estiver usando PHP-FPM:
+
+```bash
+sudo systemctl restart php8.2-fpm
+```
+
+---
+
+## ⚡ Depois de ativar
+
+Quando o GD estiver ativo, o Dompdf vai conseguir renderizar imagens e seu PDF vai ser gerado sem o erro `The PHP GD extension is required`.
+
+---
+
+Se você quiser, eu posso te mostrar como **adaptar seu `RelatorioController` para não quebrar** mesmo quando a extensão GD faltar, substituindo PNG por formatos que não dependem dela. Isso pode deixar seu sistema mais à prova de falhas. Quer que eu faça?
+-------------------------------------------------------
+actualiza o link para gravar imagem CMD (rm public/storage
+php artisan storage:link)

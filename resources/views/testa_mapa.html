@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de Posto - Mapa Detalhado Angola</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 400px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div style="max-width: 600px; margin: auto;">
+  <h2>Cadastro de Posto de Guarda Fronteira</h2>
+
+  <form>
+    <label>Nome:</label><br>
+    <input type="text" name="nome" required><br><br>
+
+    <label>Localização:</label><br>
+    Latitude: <input type="text" id="latitude" name="latitude" readonly>
+    Longitude: <input type="text" id="longitude" name="longitude" readonly><br><br>
+
+    <button type="button" onclick="pegarLocalizacao()">📍 Usar localização atual</button>
+
+    <div id="map"></div>
+
+    <label>Tipo de Posto:</label><br>
+    <select name="tipo">
+      <option value="Rodoviário">Rodoviário</option>
+      <option value="Aéreo">Aéreo</option>
+      <option value="Marítimo">Marítimo</option>
+    </select><br><br>
+
+    <label>Estado:</label><br>
+    <select name="estado">
+      <option value="Ativo">Ativo</option>
+      <option value="Inativo">Inativo</option>
+    </select><br><br>
+
+    <label>Anotações:</label><br>
+    <textarea name="anotacoes" rows="3"></textarea><br><br>
+
+    <button type="submit">Salvar</button>
+  </form>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+  let map = L.map('map').setView([-8.8383, 13.2344], 7); // Centro em Angola
+  let marker;
+
+  // CARTODB Positron = mais detalhes
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
+  }).addTo(map);
+
+  // Clique no mapa
+  map.on('click', function(e) {
+    const {lat, lng} = e.latlng;
+    setMarker(lat, lng);
+  });
+
+  function setMarker(lat, lng) {
+    if (marker) {
+      marker.setLatLng([lat, lng]);
+    } else {
+      marker = L.marker([lat, lng]).addTo(map);
+    }
+    document.getElementById('latitude').value = lat.toFixed(6);
+    document.getElementById('longitude').value = lng.toFixed(6);
+    map.setView([lat, lng], 15);
+  }
+
+  function pegarLocalizacao() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        setMarker(position.coords.latitude, position.coords.longitude);
+      }, function() {
+        alert("Não foi possível obter a localização.");
+      });
+    } else {
+      alert("Geolocalização não é suportada neste navegador.");
+    }
+  }
+</script>
+
+</body>
+</html>

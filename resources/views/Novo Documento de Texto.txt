@@ -1,0 +1,114 @@
+;;;;;;;;;;;;;;
+composer require barryvdh/laravel-dompdf
+---------------------------------------------------------------------------------------------------------
+Excelente pergunta! 👌
+Vou te explicar **passo a passo, de forma simples**, como acessar seu projeto Laravel que está rodando via `php artisan serve` a partir de **outro dispositivo na mesma rede** (por exemplo, seu celular ou outro computador).
+
+---
+
+## 🚀 Por que não dá pra acessar diretamente pelo IP?
+
+O `php artisan serve` (o servidor embutido do Laravel) por padrão roda em:
+
+```
+127.0.0.1:8000
+```
+
+Esse `127.0.0.1` significa **localhost**, ou seja, só é acessível no **mesmo computador**.
+
+Se tentar colocar o IP do seu computador tipo `192.168.1.5:8000` vai dar erro, porque o servidor não está ouvindo conexões externas.
+
+---
+
+## ✅ Como liberar para outros dispositivos?
+
+Você precisa rodar o `php artisan serve` dizendo explicitamente para ouvir **em todas as interfaces**, assim:
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+* `--host=0.0.0.0` faz o servidor escutar requisições de qualquer IP.
+* `--port=8000` é só pra fixar a porta.
+
+---
+
+## 🖥️ Como acessar pelo outro dispositivo?
+
+1. Descubra o **IP local do seu computador**, por exemplo no CMD:
+
+   ```bash
+   ipconfig
+   ```
+
+   (no Linux seria `ifconfig` ou `ip a`).
+
+   Vai aparecer algo assim:
+
+   ```
+   IPv4 Address. . . . . . . . . . . : 192.168.1.5
+   ```
+
+2. No outro dispositivo (celular ou outro PC), abra o navegador e digite:
+
+```
+http://192.168.1.5:8000
+```
+
+(de acordo com o IP que o seu computador mostrar).
+
+---
+
+## 🚧 Problemas comuns e soluções
+
+✅ **1) O firewall do Windows bloqueia:**
+
+* Certifique-se de permitir o PHP pelo firewall.
+* Quando você rodar o comando `php artisan serve`, o Windows pode perguntar se quer permitir conexões — clique **Permitir**.
+
+✅ **2) O celular precisa estar na mesma rede Wi-Fi:**
+
+* O computador e o celular **devem estar no mesmo roteador / rede local**.
+
+✅ **3) Verifique se digitou o IP certo:**
+
+* O `127.0.0.1` só funciona no mesmo computador.
+* Use o IP local real (ex.: `192.168.1.5`).
+
+✅ **4) Evite usar HTTPS nessa fase:**
+
+* O servidor embutido do Laravel não cria HTTPS, então acesse com `http://` mesmo.
+
+---
+
+## 🚀 Exemplos prontos
+
+No seu computador, abra o terminal dentro do projeto Laravel e execute:
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+No seu celular ou outro computador, abra o navegador e digite:
+
+```  
+http://192.168.1.5:8000
+```
+
+(ajuste para o IP real do seu PC). 
+
+---
+
+## 🔥 Quer deixar mais profissional?
+
+Quando terminar o projeto, é **melhor hospedar num servidor Apache/Nginx**, aí você acessa pelo nome do domínio (ex.: `http://meusite.com`).
+
+Mas para testes internos em rede local, isso que mostrei já resolve.
+
+---
+
+✅ **Se quiser, posso montar para ti o comando exato, ou até criar um `serve.bat` / `serve.sh` para você rodar com duplo clique.**
+Quer que faça? Só me fala! 🚀
+
+---------------------------------------------------------------------------------------------------------
+
